@@ -1,0 +1,68 @@
+:root{
+  --bg:#0e0e12;
+  --fg:#f7f7fb;
+  --accent:#ff7aa2;
+  --accent-2:#ffd7e4;
+  --gold:#f7d774;
+}
+html,body{height:100%;background:var(--bg);color:var(--fg);}
+body{font-family:"Poppins",system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;}
+
+.hero{
+  position:relative;min-height:100vh;display:grid;place-items:center;overflow:hidden;
+  background: radial-gradient(1200px 600px at 50% 0%, rgba(255, 122, 162, .15), transparent 60%),
+              radial-gradient(900px 600px at 10% 90%, rgba(247, 215, 116, .10), transparent 60%),
+              linear-gradient(180deg, #0e0e12 0%, #151520 100%);
+}
+.ring{position:absolute;border:2px solid rgba(255,255,255,.1);border-radius:50%;filter:drop-shadow(0 10px 30px rgba(255,122,162,.2));
+  animation:float 12s ease-in-out infinite;transform-style:preserve-3d;backface-visibility:hidden;}
+.r1{width:110vmin;height:110vmin;}
+.r2{width:80vmin;height:80vmin;animation-delay:1.2s;}
+.r3{width:52vmin;height:52vmin;animation-delay:2.4s;}
+.ring::before{content:"";position:absolute;inset:-2px;border-radius:inherit;border:2px solid transparent;
+  border-top-color:var(--accent);transform:rotateX(65deg) rotateZ(0deg);
+  filter:drop-shadow(0 0 18px rgba(255,122,162,.5));animation:spin 16s linear infinite;}
+.r2::before{border-top-color:var(--gold);animation-duration:13s}
+.r3::before{border-top-color:var(--accent-2);animation-duration:10s}
+@keyframes spin{to{transform:rotateX(65deg) rotateZ(360deg)}}
+@keyframes float{0%,100%{transform:translateY(-1%)}50%{transform:translateY(2%)}}
+
+.invite-wrap{position:relative;z-index:3;}
+.invite{width:min(92vw, 860px); min-height:460px; perspective:1200px; margin:auto;}
+.card-3d{position:relative;border-radius:24px;background:rgba(255,255,255,.05);backdrop-filter:blur(10px);
+  box-shadow:0 10px 30px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.1);
+  transform-style:preserve-3d; transition:transform .3s ease, box-shadow .3s ease; overflow:hidden;}
+.card-3d:hover{box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.shine{position:absolute;inset:-100%;background:linear-gradient(60deg, transparent 30%, rgba(255,255,255,.25) 48%, transparent 66%);
+  transform:translate3d(-30%, -30%, 0) rotate(8deg);animation:shine 6s linear infinite;}
+@keyframes shine{to{transform:translate3d(30%, 30%, 0) rotate(8deg)}}
+
+.names{font-family:"Great Vibes", cursive; font-size:clamp(44px, 7vw, 84px); color:var(--accent-2);
+  text-shadow:0 6px 24px rgba(255,122,162,.25), 0 0 0.6px #fff2;}
+.amp{color:var(--gold)}
+.date-pill{display:inline-flex;align-items:center;gap:.5rem;border:1px solid rgba(255,255,255,.15);border-radius:999px;padding:.5rem 1rem;background:rgba(255,255,255,.06)}
+.btn-rose{background:linear-gradient(135deg, var(--accent), #ff9db9);color:#1a1a1a;border:0;}
+.btn-rose:hover{filter:brightness(1.05)}
+.mini-divider{height:1px;background:linear-gradient(90deg, transparent, rgba(255,255,255,.3), transparent)}
+
+.countdown{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.count-box{min-width:88px;border-radius:16px;padding:.75rem 1rem;text-align:center;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+.count-box .num{font-size:1.75rem;font-weight:600}
+.count-box .lbl{font-size:.75rem;opacity:.8}
+
+.petal{position:absolute;width:10px;height:16px;background:var(--accent);border-radius:60% 60% 80% 80%/60% 60% 40% 40%;opacity:.8;filter:blur(.2px);
+  animation:fall linear infinite; pointer-events:none; mix-blend-mode:screen;}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+
+section{padding:72px 0}
+.section-title{font-weight:600;font-size:clamp(22px, 3.5vw, 36px)}
+.section-sub{opacity:.75}
+
+.gallery img{border-radius:18px; aspect-ratio: 4/3; object-fit: cover; width: 100%;}
+.footer{border-top:1px solid rgba(255,255,255,.1); padding:28px 0; opacity:.9}
+.audio-btn{position:fixed; right:18px; bottom:18px; z-index:10; border-radius:999px; padding:.8rem 1rem; display:flex; gap:.5rem; align-items:center;
+  background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.15); backdrop-filter:blur(10px)}
+@media (max-width: 575.98px){
+  .date-pill{width:100%;justify-content:center}
+}
