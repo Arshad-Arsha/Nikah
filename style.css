@@ -66,3 +66,48 @@ section{padding:72px 0}
 @media (max-width: 575.98px){
   .date-pill{width:100%;justify-content:center}
 }
+
+
+.gallery img {
+  width: 100%;
+  height: auto;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: transform 0.3s ease;
+}
+.gallery img:hover {
+  transform: scale(1.05);
+}
+.img-overlay {
+  position: relative;
+  display: inline-block;
+}
+.overlay-icons {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: none;
+  gap: 10px;
+}
+.img-overlay:hover .overlay-icons {
+  display: flex;
+}
+.overlay-icons a {
+  color: white;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 8px;
+  border-radius: 50%;
+  text-decoration: none;
+  font-size: 18px;
+}
+.gallery img {
+  width: 100%;
+  height: auto;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: transform 0.3s ease;
+}
+.gallery img:hover {
+  transform: scale(1.05);
+}

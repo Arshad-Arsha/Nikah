@@ -12,6 +12,8 @@
   <!-- Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+
   <!-- Custom CSS -->
   <link href="style.css" rel="stylesheet" />
 </head>
@@ -80,7 +82,7 @@
         <h2 class="section-title">Gallery</h2>
         <p class="section-sub">A few frames from our love story.</p>
       </div>
-      <div class="row g-3 gallery">
+      <!-- <div class="row g-3 gallery">
         <div class="col-6 col-md-4 col-lg-3"><img src="image/IMG_3642.JPG" alt=""/></div>
         <div class="col-6 col-md-4 col-lg-3"><img src="image/IMG_3665.JPG" alt=""/></div>
         <div class="col-6 col-md-4 col-lg-3"><img src="image/IMG_3667.JPG" alt=""/></div>
@@ -89,10 +91,40 @@
         <div class="col-6 col-md-4 col-lg-3"><img src="image/IMG_3704.JPG" alt=""/></div>
         <div class="col-6 col-md-4 col-lg-3"><img src="image/IMG_3685.JPG" alt=""/></div>
         <div class="col-6 col-md-4 col-lg-3"><img src="image/IMG_3678.JPG" alt=""/></div>
-      </div>
+      </div> -->
+        <div class="row g-3 gallery">
+    <div class="col-6 col-md-4 col-lg-3"><img src="image/IMG_3642.JPG" alt=""></div>
+    <div class="col-6 col-md-4 col-lg-3"><img src="image/IMG_3665.JPG" alt=""></div>
+    <div class="col-6 col-md-4 col-lg-3"><img src="image/IMG_3667.JPG" alt=""></div>
+    <div class="col-6 col-md-4 col-lg-3"><img src="image/IMG_3672.JPG" alt=""></div>
+    <div class="col-6 col-md-4 col-lg-3"><img src="image/IMG_3698.JPG" alt=""></div>
+    <div class="col-6 col-md-4 col-lg-3"><img src="image/IMG_3704.JPG" alt=""></div>
+    <div class="col-6 col-md-4 col-lg-3"><img src="image/IMG_3685.JPG" alt=""></div>
+    <div class="col-6 col-md-4 col-lg-3"><img src="image/IMG_3678.JPG" alt=""></div>
+  </div>
     </div>
   </section>
 
+
+  <!-- Bootstrap Modal -->
+<div class="modal fade" id="imageModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content bg-dark text-white">
+      <div class="modal-header border-0">
+        <h5 class="modal-title">Image Preview</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body text-center">
+        <img id="popupImage" src="" class="img-fluid rounded" alt="">
+      </div>
+      <div class="modal-footer border-0">
+        <a id="downloadBtn" href="#" download class="btn btn-warning">
+          <i class="fa-solid fa-download"></i> Download
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
   <!-- === LOCATION === -->
   <section id="location">
     <div class="container">

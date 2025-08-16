@@ -93,3 +93,14 @@
         }, false);
       });
     })();
+
+
+
+    document.querySelectorAll('.gallery img').forEach(img => {
+  img.addEventListener('click', function() {
+    const modal = new bootstrap.Modal(document.getElementById('imageModal'));
+    document.getElementById('popupImage').src = this.src;
+    document.getElementById('downloadBtn').href = this.src;
+    modal.show();
+  });
+});
