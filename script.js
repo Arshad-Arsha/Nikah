@@ -60,21 +60,21 @@
       }
     })();
 
-    /* ===== Audio ===== */
-    (function(){
-      const btn = document.getElementById('audioBtn');
-      const icon = document.getElementById('audioIcon');
-      const label = document.getElementById('audioLabel');
-      const audio = document.getElementById('bgm');
-      let playing = false;
-      btn.addEventListener('click', async ()=>{
-        try{
-          if(!playing){ await audio.play(); playing = true; icon.className='bi bi-pause-circle'; label.textContent='Pause music'; }
-          else { audio.pause(); playing = false; icon.className='bi bi-music-note-beamed'; label.textContent='Play music'; }
-          btn.setAttribute('aria-pressed', playing);
-        }catch(err){ console.warn(err); }
-      });
-    })();
+    // /* ===== Audio ===== */
+    // (function(){
+    //   const btn = document.getElementById('audioBtn');
+    //   const icon = document.getElementById('audioIcon');
+    //   const label = document.getElementById('audioLabel');
+    //   const audio = document.getElementById('bgm');
+    //   let playing = false;
+    //   btn.addEventListener('click', async ()=>{
+    //     try{
+    //       if(!playing){ await audio.play(); playing = true; icon.className='bi bi-pause-circle'; label.textContent='Pause music'; }
+    //       else { audio.pause(); playing = false; icon.className='bi bi-music-note-beamed'; label.textContent='Play music'; }
+    //       btn.setAttribute('aria-pressed', playing);
+    //     }catch(err){ console.warn(err); }
+    //   });
+    // })();
 
     /* ===== Bootstrap Form Validation ===== */
     (()=>{
@@ -96,11 +96,29 @@
 
 
 
-    document.querySelectorAll('.gallery img').forEach(img => {
-  img.addEventListener('click', function() {
-    const modal = new bootstrap.Modal(document.getElementById('imageModal'));
-    document.getElementById('popupImage').src = this.src;
-    document.getElementById('downloadBtn').href = this.src;
-    modal.show();
+//     document.querySelectorAll('.gallery img').forEach(img => {
+//   img.addEventListener('click', function() {
+//     const modal = new bootstrap.Modal(document.getElementById('imageModal'));
+//     document.getElementById('popupImage').src = this.src;
+//     document.getElementById('downloadBtn').href = this.src;
+//     modal.show();
+//   });
+// });
+ // Select all images in gallery
+  const galleryImages = document.querySelectorAll(".gallery img");
+  const popupImage = document.getElementById("popupImage");
+  const downloadBtn = document.getElementById("downloadBtn");
+
+  galleryImages.forEach(img => {
+    img.addEventListener("click", function () {
+      // Update modal image source
+      popupImage.src = this.src;
+
+      // Update download link
+      downloadBtn.href = this.src;
+
+      // Show modal
+      const myModal = new bootstrap.Modal(document.getElementById('imageModal'));
+      myModal.show();
+    });
   });
-});
